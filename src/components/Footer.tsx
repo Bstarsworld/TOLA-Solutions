@@ -1,0 +1,200 @@
+import { useState, type FormEvent } from 'react';
+import { PageRoute } from '../types';
+import { SITE_INFO } from '../data/siteData';
+import { Mail, Phone, MapPin, CheckCircle2, Heart } from 'lucide-react';
+
+interface FooterProps {
+  onNavigate: (page: PageRoute) => void;
+}
+
+export function Footer({ onNavigate }: FooterProps) {
+  const [email, setEmail] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleSubscribe = (e: FormEvent) => {
+    e.preventDefault();
+    if (!email || !email.includes('@')) {
+      setError('Please enter a valid email address');
+      return;
+    }
+    setError('');
+    setSubmitted(true);
+  };
+
+  const handleLinkClick = (page: PageRoute) => {
+    onNavigate(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <footer id="site-footer" className="bg-[#D2A933] text-[#FAF8F4] pt-14 pb-8 border-t border-[#b89025]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-[#FAF8F4]/20">
+          
+          {/* Mission Statement Column */}
+          <div className="md:col-span-5 lg:col-span-5 space-y-4">
+            <div className="flex items-center gap-2">
+              <h5 className="text-xl sm:text-2xl font-bold tracking-wide uppercase font-serif">
+                Mission Statement
+              </h5>
+            </div>
+            <p className="text-[#FAF8F4]/95 text-base sm:text-lg leading-relaxed font-light">
+              TOLA Solutions connects youth and families with meaningful resources that support
+              life-skills training, personal development, and community engagement. Through peer
+              mentoring, after-school mentoring, homework assistance, and youth development
+              opportunities, we help young people build confidence, develop important life skills,
+              and pursue positive paths for the future.
+            </p>
+            <div className="pt-2 text-sm text-[#FAF8F4]/90 font-medium">
+              <p>Florida Not For Profit Corporation • Registered 501(c)(3) Organization</p>
+            </div>
+          </div>
+
+          {/* Contact & Navigation Column */}
+          <div className="md:col-span-3 lg:col-span-3 space-y-4">
+            <h5 className="text-xl font-bold tracking-wide uppercase font-serif">
+              Contact:
+            </h5>
+            <ul className="space-y-3 text-base text-[#FAF8F4]/95">
+              <li className="flex items-start gap-2.5">
+                <Mail className="w-5 h-5 mt-0.5 shrink-0 text-[#FAF8F4]" />
+                <a
+                  href={`mailto:${SITE_INFO.email}`}
+                  className="hover:underline transition-colors break-all"
+                >
+                  {SITE_INFO.email}
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Phone className="w-5 h-5 mt-0.5 shrink-0 text-[#FAF8F4]" />
+                <div className="space-y-0.5">
+                  <div>
+                    <a href={`tel:${SITE_INFO.phonePrimary}`} className="hover:underline">
+                      {SITE_INFO.phonePrimary}
+                    </a>
+                  </div>
+                  <div>
+                    <a href={`tel:${SITE_INFO.phoneSecondary}`} className="hover:underline text-sm opacity-90">
+                      {SITE_INFO.phoneSecondary}
+                    </a>
+                  </div>
+                </div>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <MapPin className="w-5 h-5 mt-0.5 shrink-0 text-[#FAF8F4]" />
+                <span>{SITE_INFO.address}</span>
+              </li>
+            </ul>
+
+            <div className="pt-2">
+              <span className="block text-xs uppercase tracking-widest text-[#FAF8F4]/80 font-bold mb-2">
+                Quick Links
+              </span>
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+                <button onClick={() => handleLinkClick('about')} className="hover:underline">
+                  About
+                </button>
+                <button onClick={() => handleLinkClick('programs')} className="hover:underline">
+                  Programs
+                </button>
+                <button onClick={() => handleLinkClick('get-involved')} className="hover:underline">
+                  Get Involved
+                </button>
+                <button onClick={() => handleLinkClick('contact')} className="hover:underline">
+                  Contact
+                </button>
+                <button onClick={() => handleLinkClick('donation')} className="hover:underline">
+                  Donation
+                </button>
+                <button onClick={() => handleLinkClick('blogs')} className="hover:underline">
+                  Blog
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Join Mailing List Column */}
+          <div className="md:col-span-4 lg:col-span-4 space-y-4">
+            <h5 className="text-xl font-bold tracking-wide uppercase font-serif">
+              Join Our Mailing List:
+            </h5>
+            <p className="text-sm text-[#FAF8F4]/90 leading-normal">
+              Stay up to date with new youth programs, community events like Sneakers & Smiles, and volunteering opportunities.
+            </p>
+
+            {submitted ? (
+              <div
+                id="mailing-list-success"
+                className="bg-[#0791AE] p-4 rounded-xl text-[#FAF8F4] flex items-center gap-3 shadow-md border border-white/20 animate-in fade-in"
+              >
+                <CheckCircle2 className="w-6 h-6 shrink-0 text-emerald-300" />
+                <div>
+                  <p className="font-bold text-sm">Thank you for subscribing!</p>
+                  <p className="text-xs text-[#FAF8F4]/90">We've added your email for updates.</p>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubscribe} className="space-y-3" id="footer-mailing-form">
+                <div>
+                  <label htmlFor="footer-email-input" className="sr-only">
+                    Enter your email address here
+                  </label>
+                  <input
+                    id="footer-email-input"
+                    type="email"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      setError('');
+                    }}
+                    placeholder="Enter your email address here"
+                    className="w-full px-4 py-3 rounded-lg bg-[#FAF8F4] text-[#0791AE] placeholder-[#0791AE]/60 border border-[#0791AE] focus:outline-none focus:ring-2 focus:ring-[#0791AE] font-medium text-sm transition-all"
+                  />
+                  {error && <p className="text-xs text-red-100 mt-1 font-semibold">{error}</p>}
+                </div>
+
+                <button
+                  type="submit"
+                  id="footer-email-submit-btn"
+                  className="w-full px-5 py-3 rounded-full text-sm font-bold tracking-wide uppercase bg-[#0791AE] hover:bg-[#06778f] text-[#FAF8F4] active:scale-95 transition-all shadow-sm"
+                >
+                  Submit your information now
+                </button>
+              </form>
+            )}
+
+            <div className="pt-2">
+              <a
+                href={SITE_INFO.zeffyDonationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FAF8F4] bg-[#0791AE]/30 hover:bg-[#0791AE]/50 px-3.5 py-1.5 rounded-full transition-colors border border-white/20"
+              >
+                <Heart className="w-3.5 h-3.5 fill-white" />
+                <span>Support via Zeffy Donation</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Footer Bottom copyright & Mandatory Non-Profit Verification Notice */}
+        <div id="footer-compliance-notice" className="pt-8 text-center text-sm text-[#FAF8F4]/95 space-y-1.5 border-t border-[#FAF8F4]/15 mt-2">
+          <p className="font-semibold">
+            © 2026 Tola Solutions, Inc. All rights reserved.
+          </p>
+          <p>
+            Tola Solutions, Inc. is a registered 501(c)(3) tax-exempt nonprofit organization empowering Central Florida youth.
+          </p>
+          <p className="font-medium text-[#FAF8F4]">
+            EIN: 93-4080304
+          </p>
+          <p className="text-xs sm:text-sm text-[#FAF8F4]/90 pt-0.5">
+            1376 Polk Avenue, Deltona, FL 32738 | (386) 259-5542 | Info@tolasolutions.org
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
