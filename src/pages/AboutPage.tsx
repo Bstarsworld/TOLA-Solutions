@@ -1,10 +1,10 @@
 import { BOARD_MEMBERS, SITE_INFO } from '../data/siteData';
-import { PageRoute } from '../types';
+import { PageRoute, ModalType } from '../types';
 import { Heart, ShieldCheck, Target, Award, Users } from 'lucide-react';
 
 interface AboutPageProps {
   onNavigate: (page: PageRoute) => void;
-  onOpenModal: (type: 'apply' | 'volunteer' | 'partner' | 'contact') => void;
+  onOpenModal: (type: ModalType) => void;
 }
 
 export function AboutPage({ onNavigate, onOpenModal }: AboutPageProps) {

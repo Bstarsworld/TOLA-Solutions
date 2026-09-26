@@ -1,25 +1,62 @@
 import { useState, type FormEvent } from 'react';
-import { PageRoute } from '../types';
+import { PageRoute, ModalType } from '../types';
 import { SITE_INFO } from '../data/siteData';
-import { Mail, Phone, MapPin, CheckCircle2, Heart } from 'lucide-react';
+import { Mail, Phone, MapPin, CheckCircle2, Heart, RefreshCw } from 'lucide-react';
+import {
+  sendFormSubmissionNotification,
+  appendFormResponseToSheet,
+  TARGET_NOTIFICATION_EMAIL,
+} from '../services/googleWorkspace';
 
 interface FooterProps {
   onNavigate: (page: PageRoute) => void;
+  onOpenModal?: (type: ModalType) => void;
 }
 
-export function Footer({ onNavigate }: FooterProps) {
+export function Footer({ onNavigate, onOpenModal }: FooterProps) {
   const [email, setEmail] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
 
-  const handleSubscribe = (e: FormEvent) => {
+  const handleSubscribe = async (e: FormEvent) => {
     e.preventDefault();
     if (!email || !email.includes('@')) {
       setError('Please enter a valid email address');
       return;
     }
     setError('');
-    setSubmitted(true);
+    setIsSubmitting(true);
+
+    try {
+      // 1. Dispatch email notification strictly to info@tolasolutions.org
+      await sendFormSubmissionNotification({
+        formTitle: 'Mailing List Subscription',
+        visitorName: 'Mailing List Subscriber',
+        visitorEmail: email,
+        message: 'Visitor requested to join TOLA Solutions mailing list updates.',
+      });
+
+      // 2. Append to connected Google Sheet if present
+      const sheetId = localStorage.getItem('tola_google_sheet_id');
+      if (sheetId) {
+        await appendFormResponseToSheet(sheetId, [
+          new Date().toLocaleString(),
+          'Mailing List Signup',
+          'Subscriber',
+          email,
+          'N/A',
+          'Mailing List',
+          'Newsletter subscription',
+        ]).catch(() => {});
+      }
+
+      setSubmitted(true);
+    } catch {
+      setSubmitted(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleLinkClick = (page: PageRoute) => {
@@ -157,23 +194,30 @@ export function Footer({ onNavigate }: FooterProps) {
                 <button
                   type="submit"
                   id="footer-email-submit-btn"
-                  className="w-full px-5 py-3 rounded-full text-sm font-bold tracking-wide uppercase bg-[#0791AE] hover:bg-[#06778f] text-[#FAF8F4] active:scale-95 transition-all shadow-sm"
+                  disabled={isSubmitting}
+                  className="w-full px-5 py-3 rounded-full text-sm font-bold tracking-wide uppercase bg-[#0791AE] hover:bg-[#06778f] text-[#FAF8F4] active:scale-95 transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
-                  Submit your information now
+                  {isSubmitting ? (
+                    <>
+                      <RefreshCw className="w-4 h-4 animate-spin" />
+                      <span>Submitting...</span>
+                    </>
+                  ) : (
+                    <span>Submit your information now</span>
+                  )}
                 </button>
               </form>
             )}
 
             <div className="pt-2">
-              <a
-                href={SITE_INFO.zeffyDonationUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FAF8F4] bg-[#0791AE]/30 hover:bg-[#0791AE]/50 px-3.5 py-1.5 rounded-full transition-colors border border-white/20"
+              <button
+                type="button"
+                onClick={() => onOpenModal ? onOpenModal('donate') : onNavigate('donation')}
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FAF8F4] bg-[#0791AE]/40 hover:bg-[#0791AE]/60 px-3.5 py-2 rounded-full transition-colors border border-white/20 cursor-pointer shadow-2xs"
               >
                 <Heart className="w-3.5 h-3.5 fill-white" />
-                <span>Support via Zeffy Donation</span>
-              </a>
+                <span>Support via On-Site Donation</span>
+              </button>
             </div>
           </div>
 
@@ -191,8 +235,20 @@ export function Footer({ onNavigate }: FooterProps) {
             EIN: 93-4080304
           </p>
           <p className="text-xs sm:text-sm text-[#FAF8F4]/90 pt-0.5">
-            1376 Polk Avenue, Deltona, FL 32738 | (386) 259-5542 | Info@tolasolutions.org
+            1376 Polk Avenue, Deltona, FL 32738 | (386) 259-5542 | info@tolasolutions.org
           </p>
+          {onOpenModal && (
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={() => onOpenModal('workspace')}
+                className="text-[11px] text-[#FAF8F4]/60 hover:text-[#FAF8F4] transition-colors underline cursor-pointer"
+                title="Administrator Portal"
+              >
+                Administrator Portal
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </footer>

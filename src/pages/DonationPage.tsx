@@ -11,21 +11,22 @@ import {
   ChevronDown,
   ChevronUp,
   Sparkles,
-  ExternalLink,
   Gift,
   DollarSign,
   Lock,
   PieChart,
   Quote,
   CheckCircle2,
+  Maximize2,
 } from 'lucide-react';
-import { PageRoute } from '../types';
+import { PageRoute, ModalType } from '../types';
 
 interface DonationPageProps {
   onNavigate?: (page: PageRoute, queryParams?: string) => void;
+  onOpenModal?: (type: ModalType) => void;
 }
 
-export function DonationPage({ onNavigate }: DonationPageProps) {
+export function DonationPage({ onNavigate, onOpenModal }: DonationPageProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [selectedTier, setSelectedTier] = useState<number>(50);
   const [customAmount, setCustomAmount] = useState<string>('');
@@ -166,31 +167,53 @@ export function DonationPage({ onNavigate }: DonationPageProps) {
                   </p>
                 </div>
 
-                {/* Direct Action Link */}
-                <div className="pt-3 flex flex-col sm:flex-row gap-3">
-                  <a
-                    id="donation-zeffy-cta"
-                    href={SITE_INFO.zeffyDonationUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 py-4 px-6 rounded-2xl font-bold uppercase tracking-wider text-base text-center text-[#FAF8F4] bg-[#D2A933] hover:bg-[#b89025] shadow-md transition-all active:scale-95 flex items-center justify-center gap-2"
-                  >
-                    <Heart className="w-5 h-5 fill-white" />
-                    <span>Proceed to Secure Donation (Zeffy)</span>
-                    <ExternalLink className="w-4 h-4 opacity-75" />
-                  </a>
+                {/* Direct On-Site Embedded Donation Area */}
+                <div className="pt-3 space-y-4">
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    {onOpenModal && (
+                      <button
+                        type="button"
+                        id="donation-zeffy-modal-btn"
+                        onClick={() => onOpenModal('donate')}
+                        className="flex-1 py-3.5 px-6 rounded-2xl font-bold uppercase tracking-wider text-sm text-center text-[#FAF8F4] bg-[#D2A933] hover:bg-[#b89025] shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+                      >
+                        <Heart className="w-4 h-4 fill-white" />
+                        <span>Open In Pop-Up Window</span>
+                        <Maximize2 className="w-3.5 h-3.5 opacity-75" />
+                      </button>
+                    )}
 
-                  {onNavigate && (
-                    <button
-                      type="button"
-                      id="donation-complete-confirm-btn"
-                      onClick={() => onNavigate('thank-you', 'type=donation')}
-                      className="py-4 px-6 rounded-2xl font-bold uppercase tracking-wider text-sm text-center text-[#0791AE] bg-teal-50 hover:bg-teal-100 border border-[#0791AE]/30 transition-all active:scale-95 flex items-center justify-center gap-2"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-[#0791AE]" />
-                      <span>I've Donated (View Confirmation)</span>
-                    </button>
-                  )}
+                    {onNavigate && (
+                      <button
+                        type="button"
+                        id="donation-complete-confirm-btn"
+                        onClick={() => onNavigate('thank-you', 'type=donation')}
+                        className="py-3.5 px-6 rounded-2xl font-bold uppercase tracking-wider text-sm text-center text-[#0791AE] bg-teal-50 hover:bg-teal-100 border border-[#0791AE]/30 transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-[#0791AE]" />
+                        <span>I've Donated (View Confirmation)</span>
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Embedded Zeffy Iframe right on the page */}
+                  <div className="rounded-2xl border border-stone-200 overflow-hidden bg-white shadow-xs">
+                    <div className="bg-stone-50 px-4 py-2 border-b border-stone-200 flex items-center justify-between text-xs text-stone-600">
+                      <span className="font-bold text-stone-800 flex items-center gap-1.5">
+                        <Lock className="w-3.5 h-3.5 text-emerald-600" />
+                        <span>Live On-Site Checkout Powered by Zeffy</span>
+                      </span>
+                      <span className="text-[11px] font-semibold text-[#0791AE]">
+                        Zero Platform Fees
+                      </span>
+                    </div>
+                    <iframe
+                      title="TOLA Solutions Zeffy Donation"
+                      src={SITE_INFO.zeffyEmbedUrl}
+                      className="w-full h-[620px] sm:h-[680px] border-0"
+                      allow="payment"
+                    />
+                  </div>
                 </div>
 
                 {/* Security and Trust Badges */}

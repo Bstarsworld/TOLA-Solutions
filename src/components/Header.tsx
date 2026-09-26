@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
-import { PageRoute } from '../types';
+import { PageRoute, ModalType } from '../types';
 import { SITE_INFO } from '../data/siteData';
 import { Menu, X, Heart, Phone, Mail } from 'lucide-react';
 
 interface HeaderProps {
   currentPage: PageRoute;
   onNavigate: (page: PageRoute) => void;
-  onOpenModal: (type: 'apply' | 'volunteer' | 'partner' | 'contact') => void;
+  onOpenModal: (type: ModalType) => void;
 }
 
 export function Header({ currentPage, onNavigate, onOpenModal }: HeaderProps) {
@@ -52,7 +52,7 @@ export function Header({ currentPage, onNavigate, onOpenModal }: HeaderProps) {
             <span className="hidden sm:inline font-medium">Nonprofit 501(c)(3) Organization | Central Florida</span>
             <span className="sm:hidden font-medium">Deltona, Central Florida</span>
           </div>
-          <div className="flex items-center gap-5 text-[13px]">
+          <div className="flex items-center gap-4 text-[13px]">
             <a
               href={`tel:${SITE_INFO.phonePrimary}`}
               className="flex items-center gap-1.5 hover:text-[#FAF8F4]/80 transition-colors"
@@ -129,33 +129,31 @@ export function Header({ currentPage, onNavigate, onOpenModal }: HeaderProps) {
               );
             })}
 
-            {/* Header Donate Button */}
+            {/* Header Donate Button - Opens in-site modal */}
             <div className="ml-3 pl-3 border-l border-stone-300">
-              <a
+              <button
                 id="nav-donate-cta"
-                href={SITE_INFO.zeffyDonationUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-[#FAF8F4] bg-[#D2A933] hover:bg-[#b89025] active:scale-95 shadow-sm transition-all"
+                type="button"
+                onClick={() => onOpenModal('donate')}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-[#FAF8F4] bg-[#D2A933] hover:bg-[#b89025] active:scale-95 shadow-sm transition-all cursor-pointer"
               >
                 <Heart className="w-4 h-4 fill-white" />
                 <span>Donate</span>
-              </a>
+              </button>
             </div>
           </nav>
 
           {/* Mobile Actions: Donate + Hamburger button */}
           <div className="flex items-center gap-2 lg:hidden">
-            <a
+            <button
               id="mobile-header-donate-cta"
-              href={SITE_INFO.zeffyDonationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-[#FAF8F4] bg-[#D2A933] shadow-xs active:scale-95"
+              type="button"
+              onClick={() => onOpenModal('donate')}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-[#FAF8F4] bg-[#D2A933] shadow-xs active:scale-95 cursor-pointer"
             >
               <Heart className="w-3.5 h-3.5 fill-white" />
               <span>Donate</span>
-            </a>
+            </button>
 
             <button
               id="mobile-menu-toggle-btn"
@@ -205,15 +203,16 @@ export function Header({ currentPage, onNavigate, onOpenModal }: HeaderProps) {
             >
               Volunteer With Us
             </button>
-            <a
-              href={SITE_INFO.zeffyDonationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full py-3 rounded-xl font-bold flex items-center justify-center gap-2 text-center text-[#FAF8F4] bg-[#D2A933] hover:bg-[#b89025] transition-colors shadow-sm"
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenModal('donate');
+              }}
+              className="w-full py-3 rounded-xl font-bold flex items-center justify-center gap-2 text-center text-[#FAF8F4] bg-[#D2A933] hover:bg-[#b89025] transition-colors shadow-sm cursor-pointer"
             >
               <Heart className="w-4 h-4 fill-white" />
               <span>Donate via Zeffy</span>
-            </a>
+            </button>
           </div>
         </div>
       )}

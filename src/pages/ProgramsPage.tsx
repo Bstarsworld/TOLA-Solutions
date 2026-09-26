@@ -1,10 +1,10 @@
 import { PROGRAMS } from '../data/siteData';
-import { PageRoute } from '../types';
+import { PageRoute, ModalType } from '../types';
 import { CheckCircle2, TrendingUp, Users, BookOpen, Sparkles, ArrowRight } from 'lucide-react';
 
 interface ProgramsPageProps {
   onNavigate: (page: PageRoute) => void;
-  onOpenModal: (type: 'apply' | 'volunteer' | 'partner' | 'contact') => void;
+  onOpenModal: (type: ModalType) => void;
 }
 
 export function ProgramsPage({ onNavigate, onOpenModal }: ProgramsPageProps) {
@@ -91,7 +91,7 @@ export function ProgramsPage({ onNavigate, onOpenModal }: ProgramsPageProps) {
                         Volunteer With Us
                       </button>
                       <button
-                        onClick={() => onNavigate('donation')}
+                        onClick={() => onOpenModal('donate')}
                         className="px-6 py-2.5 rounded-full text-sm font-bold uppercase tracking-wider bg-[#D2A933] hover:bg-[#b89025] text-white transition-all shadow-xs cursor-pointer"
                       >
                         Donate

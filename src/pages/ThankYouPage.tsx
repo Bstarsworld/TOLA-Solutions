@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { PageRoute } from '../types';
+import { PageRoute, ModalType } from '../types';
 import { SITE_INFO } from '../data/siteData';
 import {
   CheckCircle2,
@@ -16,9 +16,10 @@ import {
 
 interface ThankYouPageProps {
   onNavigate: (page: PageRoute) => void;
+  onOpenModal?: (type: ModalType) => void;
 }
 
-export function ThankYouPage({ onNavigate }: ThankYouPageProps) {
+export function ThankYouPage({ onNavigate, onOpenModal }: ThankYouPageProps) {
   const [conversionType, setConversionType] = useState<string>('inquiry');
   const [submissionId, setSubmissionId] = useState<string>('');
 
@@ -256,15 +257,14 @@ export function ThankYouPage({ onNavigate }: ThankYouPageProps) {
             <ArrowRight className="w-4 h-4" />
           </button>
 
-          <a
-            href={SITE_INFO.zeffyDonationUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto px-8 py-3.5 rounded-2xl font-bold uppercase tracking-wider text-sm bg-[#D2A933] hover:bg-[#b89025] text-white shadow-md transition-all flex items-center justify-center gap-2"
+          <button
+            type="button"
+            onClick={() => onOpenModal ? onOpenModal('donate') : onNavigate('donation')}
+            className="w-full sm:w-auto px-8 py-3.5 rounded-2xl font-bold uppercase tracking-wider text-sm bg-[#D2A933] hover:bg-[#b89025] text-white shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <Heart className="w-4 h-4 fill-white" />
-            <span>Support via Zeffy</span>
-          </a>
+            <span>Support via Donation</span>
+          </button>
         </div>
 
       </div>

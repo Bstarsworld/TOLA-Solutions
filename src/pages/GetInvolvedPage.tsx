@@ -1,10 +1,10 @@
-import { PageRoute } from '../types';
+import { PageRoute, ModalType } from '../types';
 import { Handshake, HeartHandshake, Sparkles, ArrowRight } from 'lucide-react';
 import { SITE_INFO } from '../data/siteData';
 
 interface GetInvolvedPageProps {
   onNavigate: (page: PageRoute) => void;
-  onOpenModal: (type: 'apply' | 'volunteer' | 'partner' | 'contact') => void;
+  onOpenModal: (type: ModalType) => void;
 }
 
 export function GetInvolvedPage({ onNavigate, onOpenModal }: GetInvolvedPageProps) {
@@ -118,15 +118,14 @@ export function GetInvolvedPage({ onNavigate, onOpenModal }: GetInvolvedPageProp
             Every dollar goes directly toward youth activity supplies, mentorship resources, and inclusive community events for local youth.
           </p>
           <div className="pt-2">
-            <a
-              href={SITE_INFO.zeffyDonationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-3 rounded-full text-base font-bold bg-[#D2A933] hover:bg-[#b89025] text-white shadow-md active:scale-95 transition-all"
+            <button
+              type="button"
+              onClick={() => onOpenModal('donate')}
+              className="inline-flex items-center gap-2 px-8 py-3 rounded-full text-base font-bold bg-[#D2A933] hover:bg-[#b89025] text-white shadow-md active:scale-95 transition-all cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               <span>Donate to TOLA Community Impact Fund</span>
-            </a>
+            </button>
           </div>
         </div>
       </section>

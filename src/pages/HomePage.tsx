@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { PageRoute } from '../types';
+import { PageRoute, ModalType } from '../types';
 import {
   SITE_INFO,
   COMMUNITY_TESTIMONIALS,
@@ -26,7 +26,7 @@ import { SecurityCaptcha } from '../components/SecurityCaptcha';
 
 interface HomePageProps {
   onNavigate: (page: PageRoute, queryParams?: string) => void;
-  onOpenModal: (type: 'apply' | 'volunteer' | 'partner' | 'contact') => void;
+  onOpenModal: (type: ModalType) => void;
 }
 
 export function HomePage({ onNavigate, onOpenModal }: HomePageProps) {
@@ -113,16 +113,15 @@ export function HomePage({ onNavigate, onOpenModal }: HomePageProps) {
               Volunteer
             </button>
 
-            <a
+            <button
               id="hero-btn-donate"
-              href={SITE_INFO.zeffyDonationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl text-base sm:text-lg font-bold tracking-wide uppercase bg-[#D2A933] hover:bg-[#b89025] text-[#FAF8F4] border-2 border-[#D2A933] shadow-md transition-all active:scale-95"
+              type="button"
+              onClick={() => onOpenModal('donate')}
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl text-base sm:text-lg font-bold tracking-wide uppercase bg-[#D2A933] hover:bg-[#b89025] text-[#FAF8F4] border-2 border-[#D2A933] shadow-md transition-all active:scale-95 cursor-pointer"
             >
               <Heart className="w-5 h-5 fill-white" />
               <span>Donate</span>
-            </a>
+            </button>
           </div>
         </div>
       </section>

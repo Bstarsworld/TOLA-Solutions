@@ -4,7 +4,7 @@
  */
 
 import { useState, useEffect } from 'react';
-import { PageRoute } from './types';
+import { PageRoute, ModalType } from './types';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { ActionModal } from './components/Modal';
@@ -22,10 +22,10 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState<PageRoute>('home');
   const [modalState, setModalState] = useState<{
     isOpen: boolean;
-    type: 'apply' | 'volunteer' | 'partner' | 'contact';
+    type: ModalType;
   }>({
     isOpen: false,
-    type: 'apply',
+    type: 'volunteer',
   });
   const [showScrollTop, setShowScrollTop] = useState(false);
 
@@ -33,6 +33,10 @@ export default function App() {
   useEffect(() => {
     const handleHashChange = () => {
       const rawHash = window.location.hash.replace('#/', '').replace('#', '');
+      if (rawHash === 'admin' || rawHash === 'workspace') {
+        setModalState({ isOpen: true, type: 'workspace' });
+        return;
+      }
       const hash = rawHash.split('?')[0] as PageRoute;
       const validRoutes: PageRoute[] = [
         'home',
@@ -71,7 +75,7 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleOpenModal = (type: 'apply' | 'volunteer' | 'partner' | 'contact') => {
+  const handleOpenModal = (type: ModalType) => {
     setModalState({ isOpen: true, type });
   };
 
@@ -106,14 +110,22 @@ export default function App() {
         {currentPage === 'get-involved' && (
           <GetInvolvedPage onNavigate={navigateTo} onOpenModal={handleOpenModal} />
         )}
-        {currentPage === 'contact' && <ContactPage onNavigate={navigateTo} />}
-        {currentPage === 'donation' && <DonationPage onNavigate={navigateTo} />}
-        {currentPage === 'blogs' && <BlogPage onNavigate={navigateTo} />}
-        {currentPage === 'thank-you' && <ThankYouPage onNavigate={navigateTo} />}
+        {currentPage === 'contact' && (
+          <ContactPage onNavigate={navigateTo} onOpenModal={handleOpenModal} />
+        )}
+        {currentPage === 'donation' && (
+          <DonationPage onNavigate={navigateTo} onOpenModal={handleOpenModal} />
+        )}
+        {currentPage === 'blogs' && (
+          <BlogPage onNavigate={navigateTo} onOpenModal={handleOpenModal} />
+        )}
+        {currentPage === 'thank-you' && (
+          <ThankYouPage onNavigate={navigateTo} onOpenModal={handleOpenModal} />
+        )}
       </main>
 
       {/* Footer */}
-      <Footer onNavigate={navigateTo} />
+      <Footer onNavigate={navigateTo} onOpenModal={handleOpenModal} />
 
       {/* Global Interactive Modal */}
       <ActionModal
@@ -137,4 +149,5 @@ export default function App() {
     </div>
   );
 }
+
 

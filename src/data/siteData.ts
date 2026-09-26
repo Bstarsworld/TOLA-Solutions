@@ -11,7 +11,7 @@ export const SITE_INFO = {
     'Our Structure: TOLA Solutions Inc. is a community-based 501(c)(3) youth mentoring organization. We are not a school, university, or accredited educational institution.',
   phonePrimary: '(386) 259-5542',
   phoneSecondary: '386-880-4106',
-  email: 'Info@tolasolutions.org',
+  email: 'info@tolasolutions.org',
   address: '1376 Polk Avenue, Deltona, FL 32738',
   ein: '93-4080304',
   location: '1376 Polk Avenue, Deltona, FL 32738',
@@ -22,6 +22,10 @@ export const SITE_INFO = {
     'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=192,h=192,fit=crop,f=png/YZ9j5nj300t27Mgr/1000012791-YBgbnr4GO7t5ZPjR.png',
   zeffyDonationUrl:
     'https://www.zeffy.com/en-US/donation-form/tola-solutions-community-impact-fund',
+  zeffyEmbedUrl:
+    'https://www.zeffy.com/embed/donation-form/tola-solutions-community-impact-fund',
+  notificationEmail: 'info@tolasolutions.org',
+  googleFormEmbedUrl: '', // Optional Google Form URL (e.g. https://docs.google.com/forms/d/e/.../viewform?embedded=true)
 };
 
 export const BOARD_MEMBERS: BoardMember[] = [
@@ -236,7 +240,7 @@ export const DONATION_FAQS: FaqItem[] = [
   {
     question: 'Who can I contact for help or questions about giving?',
     answer:
-      'Please reach out via our contact form on the site, call us at (386) 259-5542, or email us at Info@tolasolutions.org.',
+      'Please reach out via our contact form on the site, call us at (386) 259-5542, or email us at info@tolasolutions.org.',
   },
 ];
 
@@ -286,7 +290,7 @@ export const BLOG_POSTS: BlogPost[] = [
     content: [
       'We are thrilled to announce new expansions to our community youth programming across Central Florida. Recognizing that traditional environments can sometimes be challenging for young people with diverse developmental needs, we are launching tailored one-on-one and small group peer mentoring workshops.',
       'Our approach integrates positive role modeling with compassionate homework assistance and life-skills training, ensuring each young person develops essential daily living habits, communication, and emotional resilience at their own pace.',
-      'Parents and caregivers interested in having their youth participate can submit an inquiry on our Get Involved page or contact us directly at Info@tolasolutions.org.',
+      'Parents and caregivers interested in having their youth participate can submit an inquiry on our Get Involved page or contact us directly at info@tolasolutions.org.',
     ],
   },
 ];

@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { BLOG_POSTS, SITE_INFO } from '../data/siteData';
-import { BlogPost, PageRoute } from '../types';
+import { BlogPost, PageRoute, ModalType } from '../types';
 import { Calendar, Clock, ArrowRight, Tag, BookOpen, X, Heart } from 'lucide-react';
 
 interface BlogPageProps {
   onNavigate: (page: PageRoute) => void;
+  onOpenModal?: (type: ModalType) => void;
 }
 
-export function BlogPage({ onNavigate }: BlogPageProps) {
+export function BlogPage({ onNavigate, onOpenModal }: BlogPageProps) {
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
 
   return (
@@ -181,15 +182,17 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
               </div>
 
               <div className="pt-6 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <a
-                  href={SITE_INFO.zeffyDonationUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-6 py-2.5 rounded-full bg-[#D2A933] text-white font-bold hover:bg-[#b89025] flex items-center gap-2 transition-colors text-sm uppercase tracking-wider"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedPost(null);
+                    onOpenModal ? onOpenModal('donate') : onNavigate('donation');
+                  }}
+                  className="px-6 py-2.5 rounded-full bg-[#D2A933] text-white font-bold hover:bg-[#b89025] flex items-center gap-2 transition-colors text-sm uppercase tracking-wider cursor-pointer"
                 >
                   <Heart className="w-4 h-4 fill-white" />
-                  Support Our Community Events
-                </a>
+                  <span>Support Our Community Events</span>
+                </button>
                 <button
                   onClick={() => setSelectedPost(null)}
                   className="px-6 py-2.5 rounded-full border border-stone-300 text-stone-700 font-bold hover:bg-stone-100 transition-colors text-sm"

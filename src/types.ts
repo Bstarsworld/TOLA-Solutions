@@ -39,3 +39,6 @@ export interface TestimonialItem {
 }
 
 export type PageRoute = 'home' | 'about' | 'programs' | 'get-involved' | 'contact' | 'donation' | 'blogs' | 'thank-you';
+
+export type ModalType = 'volunteer' | 'partner' | 'contact' | 'donate' | 'google-form' | 'apply' | 'workspace';
+

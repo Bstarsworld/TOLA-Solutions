@@ -1,14 +1,20 @@
 import { useState, type FormEvent } from 'react';
 import { SITE_INFO } from '../data/siteData';
-import { Mail, Phone, MapPin, CheckCircle2, Send, Clock, Share2 } from 'lucide-react';
+import { Mail, Phone, MapPin, CheckCircle2, Send, Clock, Share2, Sparkles, RefreshCw } from 'lucide-react';
 import { SecurityCaptcha } from '../components/SecurityCaptcha';
-import { PageRoute } from '../types';
+import {
+  sendFormSubmissionNotification,
+  appendFormResponseToSheet,
+  TARGET_NOTIFICATION_EMAIL,
+} from '../services/googleWorkspace';
+import { PageRoute, ModalType } from '../types';
 
 interface ContactPageProps {
   onNavigate?: (page: PageRoute, queryParams?: string) => void;
+  onOpenModal?: (type: ModalType) => void;
 }
 
-export function ContactPage({ onNavigate }: ContactPageProps) {
+export function ContactPage({ onNavigate, onOpenModal }: ContactPageProps) {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
@@ -16,10 +22,11 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
   const [interest, setInterest] = useState('I am a youth interested in joining a program');
   const [message, setMessage] = useState('');
   const [isCaptchaVerified, setIsCaptchaVerified] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!firstName || !email || !message) {
       setError('Please fill in your name, email, and message.');
@@ -30,14 +37,60 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
       return;
     }
     setError('');
+    setIsSubmitting(true);
 
-    // Active Google Ad Grants conversion navigation
-    if (onNavigate) {
-      onNavigate('thank-you', 'type=contact');
-      return;
+    try {
+      const fullName = `${firstName} ${lastName}`.trim();
+
+      // 1. Dispatch email notification strictly and exclusively to info@tolasolutions.org
+      await sendFormSubmissionNotification({
+        formTitle: 'Contact Page Inquiry',
+        visitorName: fullName,
+        visitorEmail: email,
+        visitorPhone: phone,
+        roleOrInterest: interest,
+        message,
+      });
+
+      // 2. If Google Sheet is connected, log submission row automatically
+      const sheetId = localStorage.getItem('tola_google_sheet_id');
+      if (sheetId) {
+        await appendFormResponseToSheet(sheetId, [
+          new Date().toLocaleString(),
+          'Contact Page Inquiry',
+          fullName,
+          email,
+          phone || 'N/A',
+          interest,
+          message,
+        ]).catch(() => {});
+      }
+
+      // 3. Save submission locally for audit / offline backup (sentTo info@tolasolutions.org only)
+      try {
+        const existing = JSON.parse(localStorage.getItem('tola_form_submissions') || '[]');
+        existing.unshift({
+          id: Date.now().toString(),
+          type: 'contact',
+          data: { fullName, email, phone, interest, message },
+          timestamp: new Date().toISOString(),
+          sentTo: TARGET_NOTIFICATION_EMAIL,
+        });
+        localStorage.setItem('tola_form_submissions', JSON.stringify(existing.slice(0, 50)));
+      } catch {}
+
+      // Active Google Ad Grants conversion navigation
+      if (onNavigate) {
+        onNavigate('thank-you', 'type=contact');
+        return;
+      }
+
+      setSubmitted(true);
+    } catch (err: any) {
+      setError(err?.message || 'Error submitting message. Please try again.');
+    } finally {
+      setIsSubmitting(false);
     }
-
-    setSubmitted(true);
   };
 
   return (
@@ -149,45 +202,22 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   </div>
                 </div>
 
-                {/* Follow Us / Social Links */}
+                {/* Community Network & Handles (Keeps user on-site) */}
                 <div className="pt-6 border-t border-stone-200">
                   <div className="flex items-center gap-2 text-stone-800 font-bold mb-3">
                     <Share2 className="w-4 h-4 text-[#0791AE]" />
-                    <h4 className="text-sm uppercase tracking-wider">Follow us</h4>
+                    <h4 className="text-sm uppercase tracking-wider">Connect With Us</h4>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <a
-                      href="https://www.facebook.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-[#0791AE] hover:text-white text-stone-700 text-xs font-bold transition-colors"
-                    >
-                      Facebook
-                    </a>
-                    <a
-                      href="https://www.instagram.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-[#0791AE] hover:text-white text-stone-700 text-xs font-bold transition-colors"
-                    >
-                      Instagram
-                    </a>
-                    <a
-                      href="https://www.linkedin.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-[#0791AE] hover:text-white text-stone-700 text-xs font-bold transition-colors"
-                    >
-                      LinkedIn
-                    </a>
-                    <a
-                      href="https://twitter.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-[#0791AE] hover:text-white text-stone-700 text-xs font-bold transition-colors"
-                    >
-                      X / Twitter
-                    </a>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-3 py-1.5 rounded-xl bg-stone-100 text-stone-700 text-xs font-semibold">
+                      Facebook: @TolaSolutions
+                    </span>
+                    <span className="px-3 py-1.5 rounded-xl bg-stone-100 text-stone-700 text-xs font-semibold">
+                      Instagram: @TolaSolutionsFL
+                    </span>
+                    <span className="px-3 py-1.5 rounded-xl bg-stone-100 text-stone-700 text-xs font-semibold">
+                      LinkedIn: Tola Solutions Inc
+                    </span>
                   </div>
                 </div>
               </div>
@@ -195,12 +225,14 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
             {/* Interactive Contact Form */}
             <div className="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-stone-200">
-              <h3 className="text-2xl sm:text-3xl font-bold font-serif text-[#0791AE] mb-2">
-                Send Us a Direct Message
-              </h3>
-              <p className="text-stone-600 text-sm mb-6">
-                Fill out the form below and our team will get in touch with you right away.
-              </p>
+              <div className="mb-6">
+                <h3 className="text-2xl sm:text-3xl font-bold font-serif text-[#0791AE] mb-1">
+                  Send Us a Direct Message
+                </h3>
+                <p className="text-stone-600 text-sm">
+                  Submissions route only to {TARGET_NOTIFICATION_EMAIL}
+                </p>
+              </div>
 
               {submitted ? (
                 <div className="py-12 text-center space-y-4 animate-in fade-in">
@@ -211,7 +243,8 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                     Message Sent Successfully!
                   </h4>
                   <p className="text-stone-600 max-w-md mx-auto text-base">
-                    Thank you for contacting TOLA Solutions. We appreciate your interest and will
+                    Thank you for contacting TOLA Solutions. Your message has been sent only to{' '}
+                    <span className="font-semibold text-stone-900">{TARGET_NOTIFICATION_EMAIL}</span>. We will
                     respond to <span className="font-semibold text-stone-900">{email}</span> within 1-2 business days.
                   </p>
                   <button
@@ -372,10 +405,15 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   <button
                     type="submit"
                     id="contact-page-submit-btn"
-                    className="w-full py-4 rounded-xl text-base font-bold uppercase tracking-wider bg-[#D2A933] hover:bg-[#b89025] text-white shadow-md transition-all active:scale-95 flex items-center justify-center gap-2"
+                    disabled={isSubmitting}
+                    className="w-full py-4 rounded-xl text-base font-bold uppercase tracking-wider bg-[#D2A933] hover:bg-[#b89025] text-white shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
-                    <span>Submit</span>
-                    <Send className="w-4 h-4" />
+                    {isSubmitting ? (
+                      <RefreshCw className="w-5 h-5 animate-spin" />
+                    ) : (
+                      <Send className="w-4 h-4" />
+                    )}
+                    <span>{isSubmitting ? 'Sending Message...' : 'Submit'}</span>
                   </button>
                 </form>
               )}
