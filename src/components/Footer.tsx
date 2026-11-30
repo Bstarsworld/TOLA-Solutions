@@ -30,12 +30,20 @@ export function Footer({ onNavigate, onOpenModal }: FooterProps) {
 
     try {
       // 1. Dispatch email notification strictly to info@tolasolutions.org
-      await sendFormSubmissionNotification({
+      const dispatchResult = await sendFormSubmissionNotification({
         formTitle: 'Mailing List Subscription',
         visitorName: 'Mailing List Subscriber',
         visitorEmail: email,
         message: 'Visitor requested to join TOLA Solutions mailing list updates.',
       });
+
+      if (!dispatchResult.sentViaGmail && !dispatchResult.sentViaRelay) {
+        setError(
+          dispatchResult.error ||
+            `Could not submit automatically. Please email ${TARGET_NOTIFICATION_EMAIL} directly.`
+        );
+        return;
+      }
 
       // 2. Append to connected Google Sheet if present
       const sheetId = localStorage.getItem('tola_google_sheet_id');
@@ -65,8 +73,8 @@ export function Footer({ onNavigate, onOpenModal }: FooterProps) {
       } catch {}
 
       setSubmitted(true);
-    } catch {
-      setSubmitted(true);
+    } catch (err: any) {
+      setError(err?.message || `Could not submit automatically. Please email ${TARGET_NOTIFICATION_EMAIL}.`);
     } finally {
       setIsSubmitting(false);
     }

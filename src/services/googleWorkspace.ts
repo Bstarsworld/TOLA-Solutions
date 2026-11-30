@@ -88,36 +88,37 @@ export interface FormSubmissionPayload {
 
 /**
  * Direct public email relay via FormSubmit AJAX directly to info@tolasolutions.org
- * Ensures public visitors (without admin OAuth sessions) still deliver emails to info@tolasolutions.org.
+ * Ensures public visitors (without admin OAuth sessions) deliver emails to info@tolasolutions.org.
  */
 async function sendViaPublicFormRelay(
   payload: FormSubmissionPayload,
   subject: string
-): Promise<{ success: boolean; error?: string }> {
-  const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(TARGET_NOTIFICATION_EMAIL)}`;
+): Promise<{ success: boolean; needsActivation?: boolean; error?: string }> {
+  // IMPORTANT: FormSubmit requires the literal '@' symbol in the URL path (not %40)
+  const endpoint = `https://formsubmit.co/ajax/${TARGET_NOTIFICATION_EMAIL}`;
 
   const fields: Record<string, string> = {
+    name: payload.visitorName?.trim() || 'Website Visitor',
+    email: payload.visitorEmail.trim(),
+    phone: payload.visitorPhone?.trim() || 'Not provided',
+    form_type: payload.formTitle,
     _subject: subject,
-    _replyto: payload.visitorEmail,
+    _replyto: payload.visitorEmail.trim(),
     _template: 'table',
     _captcha: 'false',
-    'Form Type': payload.formTitle,
-    'Full Name': payload.visitorName || 'Not provided',
-    'Email Address': payload.visitorEmail,
-    'Phone Number': payload.visitorPhone || 'Not provided',
+    _url: typeof window !== 'undefined' ? window.location.href : 'https://tolasolutions.org',
   };
 
   if (payload.roleOrInterest) {
-    fields['Area of Interest / Reason'] = payload.roleOrInterest;
+    fields.interest = payload.roleOrInterest;
   }
   if (payload.childAgeOrGrade) {
-    fields['Youth Age / Grade Level'] = payload.childAgeOrGrade;
+    fields.age_or_grade = payload.childAgeOrGrade;
   }
   if (payload.message) {
-    fields['Message / Details'] = payload.message;
+    fields.message = payload.message;
   }
-  fields['Submitted At'] = new Date().toLocaleString();
-  fields['Destination'] = TARGET_NOTIFICATION_EMAIL;
+  fields.submitted_at = new Date().toLocaleString();
 
   try {
     const response = await fetch(endpoint, {
@@ -129,17 +130,31 @@ async function sendViaPublicFormRelay(
       body: JSON.stringify(fields),
     });
 
-    if (!response.ok) {
-      return { success: false, error: `Relay responded with status ${response.status}` };
-    }
     const result = await response.json().catch(() => ({}));
-    const isOk = result?.success === true || result?.success === 'true';
+    const messageText = typeof result?.message === 'string' ? result.message : '';
+    const isActivationPrompt = /activat/i.test(messageText);
+
+    if (response.ok && (result?.success === true || result?.success === 'true')) {
+      return { success: true, needsActivation: false };
+    }
+
+    if (isActivationPrompt) {
+      return {
+        success: true,
+        needsActivation: true,
+        error: messageText,
+      };
+    }
+
     return {
-      success: isOk,
-      error: isOk ? undefined : result?.message || 'Relay did not confirm delivery',
+      success: false,
+      error: messageText || `Email delivery failed (HTTP ${response.status}). Please email ${TARGET_NOTIFICATION_EMAIL} directly.`,
     };
   } catch (err: any) {
-    return { success: false, error: err?.message || 'Network error during email relay' };
+    return {
+      success: false,
+      error: err?.message || `Unable to reach email service. Please email ${TARGET_NOTIFICATION_EMAIL} directly.`,
+    };
   }
 }
 
@@ -151,6 +166,7 @@ async function sendViaPublicFormRelay(
 export async function sendFormSubmissionNotification(payload: FormSubmissionPayload): Promise<{
   sentViaGmail: boolean;
   sentViaRelay: boolean;
+  needsActivation?: boolean;
   targetEmail: string;
   error?: string;
 }> {
@@ -211,6 +227,7 @@ export async function sendFormSubmissionNotification(payload: FormSubmissionPayl
   return {
     sentViaGmail: false,
     sentViaRelay: relayResult.success,
+    needsActivation: relayResult.needsActivation,
     targetEmail,
     error: relayResult.error,
   };

@@ -83,13 +83,21 @@ export function HomePage({ onNavigate, onOpenModal }: HomePageProps) {
       const visitorName = fullName.trim() || 'Website Visitor';
 
       // 1. Dispatch email notification strictly and exclusively to info@tolasolutions.org
-      await sendFormSubmissionNotification({
+      const dispatchResult = await sendFormSubmissionNotification({
         formTitle: 'Homepage Contact Inquiry',
         visitorName,
         visitorEmail: email,
         roleOrInterest: reasonsSummary,
         message,
       });
+
+      if (!dispatchResult.sentViaGmail && !dispatchResult.sentViaRelay) {
+        setFormError(
+          dispatchResult.error ||
+            `We could not deliver your message automatically. Please email us directly at ${TARGET_NOTIFICATION_EMAIL}.`
+        );
+        return;
+      }
 
       // 2. If Google Sheet is connected, log submission row automatically
       const sheetId = localStorage.getItem('tola_google_sheet_id');

@@ -90,7 +90,7 @@ export function ActionModal({ isOpen, type, onClose, onNavigate }: ModalProps) {
 
     try {
       // 1. Dispatch email notification strictly and exclusively to info@tolasolutions.org
-      await sendFormSubmissionNotification({
+      const dispatchResult = await sendFormSubmissionNotification({
         formTitle: titles[type] || type,
         visitorName: formData.fullName,
         visitorEmail: formData.email,
@@ -99,6 +99,14 @@ export function ActionModal({ isOpen, type, onClose, onNavigate }: ModalProps) {
         childAgeOrGrade: formData.childAge,
         message: formData.message,
       });
+
+      if (!dispatchResult.sentViaGmail && !dispatchResult.sentViaRelay) {
+        setError(
+          dispatchResult.error ||
+            `We could not deliver your submission automatically. Please email us directly at ${TARGET_NOTIFICATION_EMAIL}.`
+        );
+        return;
+      }
 
       // 2. If Google Sheet is connected, log submission row automatically
       const sheetId = localStorage.getItem('tola_google_sheet_id');

@@ -43,7 +43,7 @@ export function ContactPage({ onNavigate, onOpenModal }: ContactPageProps) {
       const fullName = `${firstName} ${lastName}`.trim();
 
       // 1. Dispatch email notification strictly and exclusively to info@tolasolutions.org
-      await sendFormSubmissionNotification({
+      const dispatchResult = await sendFormSubmissionNotification({
         formTitle: 'Contact Page Inquiry',
         visitorName: fullName,
         visitorEmail: email,
@@ -51,6 +51,14 @@ export function ContactPage({ onNavigate, onOpenModal }: ContactPageProps) {
         roleOrInterest: interest,
         message,
       });
+
+      if (!dispatchResult.sentViaGmail && !dispatchResult.sentViaRelay) {
+        setError(
+          dispatchResult.error ||
+            `We could not deliver your message automatically. Please email us directly at ${TARGET_NOTIFICATION_EMAIL}.`
+        );
+        return;
+      }
 
       // 2. If Google Sheet is connected, log submission row automatically
       const sheetId = localStorage.getItem('tola_google_sheet_id');
