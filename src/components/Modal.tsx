@@ -165,7 +165,7 @@ export function ActionModal({ isOpen, type, onClose, onNavigate }: ModalProps) {
       formData.roleInterest || type
     }\nDetails: ${formData.message || 'N/A'}\n\nSubmitted via TOLA Solutions Website Modal`
   );
-  const mailtoUrl = `mailto:${SITE_INFO.email}?subject=${mailtoSubject}&body=${mailtoBody}`;
+  const mailtoUrl = `mailto:${TARGET_NOTIFICATION_EMAIL}?subject=${mailtoSubject}&body=${mailtoBody}`;
 
   return (
     <div

@@ -21,8 +21,15 @@ import {
   PieChart,
   HelpCircle,
   Lock,
+  Mail,
+  RefreshCw,
 } from 'lucide-react';
 import { SecurityCaptcha } from '../components/SecurityCaptcha';
+import {
+  sendFormSubmissionNotification,
+  appendFormResponseToSheet,
+  TARGET_NOTIFICATION_EMAIL,
+} from '../services/googleWorkspace';
 
 interface HomePageProps {
   onNavigate: (page: PageRoute, queryParams?: string) => void;
@@ -38,6 +45,7 @@ export function HomePage({ onNavigate, onOpenModal }: HomePageProps) {
   ]);
   const [message, setMessage] = useState('');
   const [isCaptchaVerified, setIsCaptchaVerified] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formError, setFormError] = useState('');
@@ -57,7 +65,7 @@ export function HomePage({ onNavigate, onOpenModal }: HomePageProps) {
     );
   };
 
-  const handleContactSubmit = (e: FormEvent) => {
+  const handleContactSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!email || !message) {
       setFormError('Please provide an email address and a message.');
@@ -68,9 +76,55 @@ export function HomePage({ onNavigate, onOpenModal }: HomePageProps) {
       return;
     }
     setFormError('');
+    setIsSubmitting(true);
 
-    // Active Google Ad Grants conversion navigation to dedicated confirmation page
-    onNavigate('thank-you', 'type=contact');
+    try {
+      const reasonsSummary = selectedReasons.length > 0 ? selectedReasons.join('; ') : 'General Inquiry';
+      const visitorName = fullName.trim() || 'Website Visitor';
+
+      // 1. Dispatch email notification strictly and exclusively to info@tolasolutions.org
+      await sendFormSubmissionNotification({
+        formTitle: 'Homepage Contact Inquiry',
+        visitorName,
+        visitorEmail: email,
+        roleOrInterest: reasonsSummary,
+        message,
+      });
+
+      // 2. If Google Sheet is connected, log submission row automatically
+      const sheetId = localStorage.getItem('tola_google_sheet_id');
+      if (sheetId) {
+        await appendFormResponseToSheet(sheetId, [
+          new Date().toLocaleString(),
+          'Homepage Contact Inquiry',
+          visitorName,
+          email,
+          'N/A',
+          reasonsSummary,
+          message,
+        ]).catch(() => {});
+      }
+
+      // 3. Save submission locally for audit / offline backup (sentTo info@tolasolutions.org only)
+      try {
+        const existing = JSON.parse(localStorage.getItem('tola_form_submissions') || '[]');
+        existing.unshift({
+          id: Date.now().toString(),
+          type: 'home-contact',
+          data: { fullName: visitorName, email, selectedReasons, message },
+          timestamp: new Date().toISOString(),
+          sentTo: TARGET_NOTIFICATION_EMAIL,
+        });
+        localStorage.setItem('tola_form_submissions', JSON.stringify(existing.slice(0, 50)));
+      } catch {}
+
+      // Active Google Ad Grants conversion navigation to dedicated confirmation page
+      onNavigate('thank-you', 'type=contact');
+    } catch (err: any) {
+      setFormError(err?.message || 'Error submitting your inquiry. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -634,11 +688,26 @@ export function HomePage({ onNavigate, onOpenModal }: HomePageProps) {
                   <button
                     type="submit"
                     id="home-contact-submit-btn"
-                    className="w-full py-4 rounded-xl text-base font-bold uppercase tracking-wider bg-[#D2A933] hover:bg-[#b89025] text-[#FAF8F4] shadow-md transition-all active:scale-95 flex items-center justify-center gap-2"
+                    disabled={isSubmitting}
+                    className="w-full py-4 rounded-xl text-base font-bold uppercase tracking-wider bg-[#D2A933] hover:bg-[#b89025] text-[#FAF8F4] shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
-                    <span>Submit Your Information</span>
-                    <Sparkles className="w-4 h-4" />
+                    {isSubmitting ? (
+                      <>
+                        <RefreshCw className="w-4 h-4 animate-spin" />
+                        <span>Sending Inquiry...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Submit Your Information</span>
+                        <Sparkles className="w-4 h-4" />
+                      </>
+                    )}
                   </button>
+
+                  <p className="text-xs text-[#FAF8F4]/85 text-center flex items-center justify-center gap-1.5">
+                    <Mail className="w-3.5 h-3.5" />
+                    <span>Submissions route directly to {TARGET_NOTIFICATION_EMAIL}</span>
+                  </p>
                 </form>
               )}
             </div>

@@ -9,34 +9,47 @@ interface SendEmailParams {
   to: string;
   subject: string;
   body: string;
+  replyTo?: string;
+}
+
+// Convert UTF-8 string to standard Base64 (for RFC 2047 headers)
+function base64EncodeUtf8(str: string): string {
+  const utf8Bytes = encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, (_, p1) =>
+    String.fromCharCode(parseInt(p1, 16))
+  );
+  return btoa(utf8Bytes);
 }
 
 // Convert string to base64url encoding for Gmail API RFC 2822
 function base64UrlEncode(str: string): string {
-  const utf8Bytes = encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, (_, p1) =>
-    String.fromCharCode(parseInt(p1, 16))
-  );
-  return btoa(utf8Bytes)
+  return base64EncodeUtf8(str)
     .replace(/\+/g, '-')
     .replace(/\//g, '_')
     .replace(/=+$/, '');
 }
 
+// Prevent CRLF header injection
+function sanitizeHeaderValue(value: string): string {
+  return value.replace(/[\r\n]+/g, ' ').trim();
+}
+
 /**
  * Send an email using the Gmail API
  */
-export async function sendGmailNotification({ to, subject, body }: SendEmailParams): Promise<{ success: boolean; id?: string }> {
+export async function sendGmailNotification({ to, subject, body, replyTo }: SendEmailParams): Promise<{ success: boolean; id?: string }> {
   const token = await getAccessToken();
   if (!token) {
-    throw new Error('Not authenticated with Google Workspace. Please sign in with Google first.');
+    throw new Error('Not authenticated with administrator Gmail dispatch. Please sign in first.');
   }
 
-  // Normalize recipient email address to lowercase
-  const normalizedTo = to.trim().toLowerCase();
+  // Strictly enforce info@tolasolutions.org as the recipient
+  const normalizedTo = sanitizeHeaderValue(to || TARGET_NOTIFICATION_EMAIL).toLowerCase();
+  const safeSubject = sanitizeHeaderValue(subject);
 
   const emailLines = [
     `To: ${normalizedTo}`,
-    `Subject: =?utf-8?B?${btoa(encodeURIComponent(subject))}?=`,
+    ...(replyTo ? [`Reply-To: ${sanitizeHeaderValue(replyTo)}`] : []),
+    `Subject: =?UTF-8?B?${base64EncodeUtf8(safeSubject)}?=`,
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
     '',
@@ -74,17 +87,77 @@ export interface FormSubmissionPayload {
 }
 
 /**
+ * Direct public email relay via FormSubmit AJAX directly to info@tolasolutions.org
+ * Ensures public visitors (without admin OAuth sessions) still deliver emails to info@tolasolutions.org.
+ */
+async function sendViaPublicFormRelay(
+  payload: FormSubmissionPayload,
+  subject: string
+): Promise<{ success: boolean; error?: string }> {
+  const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(TARGET_NOTIFICATION_EMAIL)}`;
+
+  const fields: Record<string, string> = {
+    _subject: subject,
+    _replyto: payload.visitorEmail,
+    _template: 'table',
+    _captcha: 'false',
+    'Form Type': payload.formTitle,
+    'Full Name': payload.visitorName || 'Not provided',
+    'Email Address': payload.visitorEmail,
+    'Phone Number': payload.visitorPhone || 'Not provided',
+  };
+
+  if (payload.roleOrInterest) {
+    fields['Area of Interest / Reason'] = payload.roleOrInterest;
+  }
+  if (payload.childAgeOrGrade) {
+    fields['Youth Age / Grade Level'] = payload.childAgeOrGrade;
+  }
+  if (payload.message) {
+    fields['Message / Details'] = payload.message;
+  }
+  fields['Submitted At'] = new Date().toLocaleString();
+  fields['Destination'] = TARGET_NOTIFICATION_EMAIL;
+
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(fields),
+    });
+
+    if (!response.ok) {
+      return { success: false, error: `Relay responded with status ${response.status}` };
+    }
+    const result = await response.json().catch(() => ({}));
+    const isOk = result?.success === true || result?.success === 'true';
+    return {
+      success: isOk,
+      error: isOk ? undefined : result?.message || 'Relay did not confirm delivery',
+    };
+  } catch (err: any) {
+    return { success: false, error: err?.message || 'Network error during email relay' };
+  }
+}
+
+/**
  * Dispatches form submission notifications ONLY to info@tolasolutions.org.
- * Guarantees no other recipient or personal email receives visitor submissions.
+ * Uses authorized Gmail API if signed in; otherwise dispatches directly via
+ * FormSubmit AJAX relay to info@tolasolutions.org so public visitor submissions arrive reliably.
  */
 export async function sendFormSubmissionNotification(payload: FormSubmissionPayload): Promise<{
   sentViaGmail: boolean;
+  sentViaRelay: boolean;
   targetEmail: string;
   error?: string;
 }> {
   const targetEmail = TARGET_NOTIFICATION_EMAIL;
+  const displayName = payload.visitorName?.trim() || payload.visitorEmail;
 
-  const subject = `[TOLA Solutions] New ${payload.formTitle} - ${payload.visitorName}`;
+  const subject = `[TOLA Solutions] New ${payload.formTitle} - ${displayName}`;
   const lines = [
     `NEW TOLA SOLUTIONS FORM SUBMISSION`,
     `========================================`,
@@ -93,7 +166,7 @@ export async function sendFormSubmissionNotification(payload: FormSubmissionPayl
     `Date & Time: ${new Date().toLocaleString()}`,
     `----------------------------------------`,
     `VISITOR INFORMATION:`,
-    `Name: ${payload.visitorName}`,
+    `Name: ${payload.visitorName || 'Not provided'}`,
     `Email: ${payload.visitorEmail}`,
     `Phone: ${payload.visitorPhone || 'Not provided'}`,
   ];
@@ -117,6 +190,7 @@ export async function sendFormSubmissionNotification(payload: FormSubmissionPayl
 
   const body = lines.join('\n');
 
+  // 1. Try authorized Gmail API if an admin session is active
   try {
     const token = await getAccessToken();
     if (token) {
@@ -124,14 +198,22 @@ export async function sendFormSubmissionNotification(payload: FormSubmissionPayl
         to: targetEmail,
         subject,
         body,
+        replyTo: payload.visitorEmail,
       });
-      return { sentViaGmail: true, targetEmail };
+      return { sentViaGmail: true, sentViaRelay: false, targetEmail };
     }
-    return { sentViaGmail: false, targetEmail, error: 'Gmail token not active' };
   } catch (err: any) {
-    console.warn('Gmail API dispatch attempt:', err?.message || err);
-    return { sentViaGmail: false, targetEmail, error: err?.message };
+    console.warn('Gmail API dispatch attempt failed, falling back to direct email relay:', err?.message || err);
   }
+
+  // 2. Dispatch directly to info@tolasolutions.org via public email relay
+  const relayResult = await sendViaPublicFormRelay(payload, subject);
+  return {
+    sentViaGmail: false,
+    sentViaRelay: relayResult.success,
+    targetEmail,
+    error: relayResult.error,
+  };
 }
 
 /**

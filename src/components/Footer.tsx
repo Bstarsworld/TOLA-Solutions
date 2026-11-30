@@ -51,6 +51,19 @@ export function Footer({ onNavigate, onOpenModal }: FooterProps) {
         ]).catch(() => {});
       }
 
+      // 3. Save submission locally for audit / offline backup (sentTo info@tolasolutions.org only)
+      try {
+        const existing = JSON.parse(localStorage.getItem('tola_form_submissions') || '[]');
+        existing.unshift({
+          id: Date.now().toString(),
+          type: 'mailing-list',
+          data: { email },
+          timestamp: new Date().toISOString(),
+          sentTo: TARGET_NOTIFICATION_EMAIL,
+        });
+        localStorage.setItem('tola_form_submissions', JSON.stringify(existing.slice(0, 50)));
+      } catch {}
+
       setSubmitted(true);
     } catch {
       setSubmitted(true);
