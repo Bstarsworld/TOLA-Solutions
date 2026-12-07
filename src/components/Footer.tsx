@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { PageRoute, ModalType } from '../types';
+import { pathOf } from '../routes';
 import { SITE_INFO } from '../data/siteData';
 import { Mail, Phone, MapPin, CheckCircle2, Heart, RefreshCw } from 'lucide-react';
 import {
@@ -150,24 +151,24 @@ export function Footer({ onNavigate, onOpenModal }: FooterProps) {
                 Quick Links
               </span>
               <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
-                <button onClick={() => handleLinkClick('about')} className="hover:underline">
+                <a href={pathOf('about')} onClick={(e) => { e.preventDefault(); handleLinkClick('about'); }} className="hover:underline">
                   About
-                </button>
-                <button onClick={() => handleLinkClick('programs')} className="hover:underline">
+                </a>
+                <a href={pathOf('programs')} onClick={(e) => { e.preventDefault(); handleLinkClick('programs'); }} className="hover:underline">
                   Programs
-                </button>
-                <button onClick={() => handleLinkClick('get-involved')} className="hover:underline">
+                </a>
+                <a href={pathOf('get-involved')} onClick={(e) => { e.preventDefault(); handleLinkClick('get-involved'); }} className="hover:underline">
                   Get Involved
-                </button>
-                <button onClick={() => handleLinkClick('contact')} className="hover:underline">
+                </a>
+                <a href={pathOf('contact')} onClick={(e) => { e.preventDefault(); handleLinkClick('contact'); }} className="hover:underline">
                   Contact
-                </button>
-                <button onClick={() => handleLinkClick('donation')} className="hover:underline">
+                </a>
+                <a href={pathOf('donation')} onClick={(e) => { e.preventDefault(); handleLinkClick('donation'); }} className="hover:underline">
                   Donation
-                </button>
-                <button onClick={() => handleLinkClick('blogs')} className="hover:underline">
+                </a>
+                <a href={pathOf('blogs')} onClick={(e) => { e.preventDefault(); handleLinkClick('blogs'); }} className="hover:underline">
                   Blog
-                </button>
+                </a>
               </div>
             </div>
           </div>

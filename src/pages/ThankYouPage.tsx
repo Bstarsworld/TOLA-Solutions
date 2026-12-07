@@ -26,7 +26,7 @@ export function ThankYouPage({ onNavigate, onOpenModal }: ThankYouPageProps) {
   useEffect(() => {
     // Parse conversion type from hash or search parameters
     const hash = window.location.hash;
-    const urlParams = new URLSearchParams(hash.includes('?') ? hash.split('?')[1] : '');
+    const urlParams = new URLSearchParams(hash.includes('?') ? hash.split('?')[1] : window.location.search);
     const typeParam = urlParams.get('type') || 'inquiry';
     setConversionType(typeParam);
 

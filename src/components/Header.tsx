@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { PageRoute, ModalType } from '../types';
 import { SITE_INFO } from '../data/siteData';
+import { pathOf } from '../routes';
 import { Menu, X, Heart, Phone, Mail } from 'lucide-react';
 
 interface HeaderProps {
@@ -75,9 +76,10 @@ export function Header({ currentPage, onNavigate, onOpenModal }: HeaderProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 md:h-24">
           {/* Logo */}
-          <button
+          <a
+            href="/"
             id="nav-brand-logo"
-            onClick={() => handleNavClick('home')}
+            onClick={(e) => { e.preventDefault(); handleNavClick('home'); }}
             className="flex items-center text-left focus:outline-none focus:ring-2 focus:ring-[#0791AE]/30 rounded-lg p-1 transition-transform active:scale-95"
             aria-label="TOLA Solutions Home"
           >
@@ -104,17 +106,18 @@ export function Header({ currentPage, onNavigate, onOpenModal }: HeaderProps) {
                 onError={() => setLogoError(true)}
               />
             )}
-          </button>
+          </a>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2">
             {navLinks.map((link) => {
               const isActive = currentPage === link.page;
               return (
-                <button
+                <a
+                  href={pathOf(link.page)}
                   key={link.page}
                   id={`nav-link-${link.page}`}
-                  onClick={() => handleNavClick(link.page)}
+                  onClick={(e) => { e.preventDefault(); handleNavClick(link.page); }}
                   className={`px-3 py-2 rounded-md text-base font-medium tracking-wide transition-colors relative ${
                     isActive
                       ? 'text-[#0791AE] font-bold'
@@ -125,7 +128,7 @@ export function Header({ currentPage, onNavigate, onOpenModal }: HeaderProps) {
                   {isActive && (
                     <span className="absolute bottom-0 left-3 right-3 h-[2.5px] bg-[#D2A933] rounded-full" />
                   )}
-                </button>
+                </a>
               );
             })}
 
@@ -177,11 +180,12 @@ export function Header({ currentPage, onNavigate, onOpenModal }: HeaderProps) {
           {navLinks.map((link) => {
             const isActive = currentPage === link.page;
             return (
-              <button
+              <a
+                href={pathOf(link.page)}
                 key={link.page}
                 id={`mobile-nav-${link.page}`}
-                onClick={() => handleNavClick(link.page)}
-                className={`w-full text-left px-4 py-3 rounded-lg text-lg font-medium flex items-center justify-between transition-colors ${
+                onClick={(e) => { e.preventDefault(); handleNavClick(link.page); }}
+                className={`block w-full text-left px-4 py-3 rounded-lg text-lg font-medium flex items-center justify-between transition-colors ${
                   isActive
                     ? 'bg-[#0791AE]/10 text-[#0791AE] font-bold'
                     : 'text-[#0791AE] hover:bg-stone-100'
@@ -189,7 +193,7 @@ export function Header({ currentPage, onNavigate, onOpenModal }: HeaderProps) {
               >
                 <span>{link.label}</span>
                 {isActive && <span className="w-2 h-2 rounded-full bg-[#D2A933]" />}
-              </button>
+              </a>
             );
           })}
 

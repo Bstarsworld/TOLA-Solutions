@@ -17,9 +17,10 @@ import { DonationPage } from './pages/DonationPage';
 import { BlogPage } from './pages/BlogPage';
 import { ThankYouPage } from './pages/ThankYouPage';
 import { ArrowUp } from 'lucide-react';
+import { PAGE_META, pathOf, pageFromPath, SITE_URL } from './routes';
 
-export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageRoute>('home');
+export default function App({ initialPage = 'home' }: { initialPage?: PageRoute }) {
+  const [currentPage, setCurrentPage] = useState<PageRoute>(initialPage);
   const [modalState, setModalState] = useState<{
     isOpen: boolean;
     type: ModalType;
@@ -29,36 +30,39 @@ export default function App() {
   });
   const [showScrollTop, setShowScrollTop] = useState(false);
 
-  // Sync hash routing with browser URL
+  // Routing: real paths (/about/). Old #/about links still work and are moved to the real path.
   useEffect(() => {
-    const handleHashChange = () => {
+    const sync = () => {
       const rawHash = window.location.hash.replace('#/', '').replace('#', '');
       if (rawHash === 'admin' || rawHash === 'workspace') {
         setModalState({ isOpen: true, type: 'workspace' });
         return;
       }
-      const hash = rawHash.split('?')[0] as PageRoute;
-      const validRoutes: PageRoute[] = [
-        'home',
-        'about',
-        'programs',
-        'get-involved',
-        'contact',
-        'donation',
-        'blogs',
-        'thank-you',
-      ];
-      if (validRoutes.includes(hash)) {
-        setCurrentPage(hash);
-      } else if (!hash) {
-        setCurrentPage('home');
+      const [hashPage, hashQuery] = rawHash.split('?');
+      const fromHash = hashPage ? pageFromPath('/' + hashPage) : null;
+      if (fromHash) {
+        window.history.replaceState(null, '', pathOf(fromHash) + (hashQuery ? `?${hashQuery}` : ''));
+        setCurrentPage(fromHash);
+        return;
       }
+      setCurrentPage(pageFromPath(window.location.pathname) || 'home');
     };
-
-    handleHashChange();
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    sync();
+    window.addEventListener('popstate', sync);
+    window.addEventListener('hashchange', sync);
+    return () => {
+      window.removeEventListener('popstate', sync);
+      window.removeEventListener('hashchange', sync);
+    };
   }, []);
+
+  // Each page gets its own title, description and canonical address
+  useEffect(() => {
+    const meta = PAGE_META[currentPage];
+    document.title = meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', SITE_URL + pathOf(currentPage));
+  }, [currentPage]);
 
   // Track scroll position for back-to-top button
   useEffect(() => {
@@ -71,7 +75,7 @@ export default function App() {
 
   const navigateTo = (page: PageRoute, queryParams?: string) => {
     setCurrentPage(page);
-    window.location.hash = queryParams ? `/${page}?${queryParams}` : `/${page}`;
+    window.history.pushState(null, '', pathOf(page) + (queryParams ? `?${queryParams}` : ''));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
