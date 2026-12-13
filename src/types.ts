@@ -2,7 +2,7 @@ export interface BoardMember {
   name: string;
   role: string;
   bio: string[];
-  image: string;
+  image?: string;
   imagePosition?: string;
 }
 

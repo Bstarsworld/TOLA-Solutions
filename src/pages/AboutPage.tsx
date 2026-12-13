@@ -136,12 +136,27 @@ export function AboutPage({ onNavigate, onOpenModal }: AboutPageProps) {
                     {/* Portrait Image Column */}
                     <div className="lg:col-span-4 flex justify-center">
                       <div className="relative w-full max-w-xs sm:max-w-sm rounded-2xl overflow-hidden shadow-md border-4 border-[#FAF8F4] aspect-4/5 bg-stone-100">
-                        <img
-                          src={member.image}
-                          alt={member.name}
-                          className={`w-full h-full object-cover ${member.imagePosition || 'object-top'}`}
-                          referrerPolicy="no-referrer"
-                        />
+                        {member.image ? (
+                          <img
+                            src={member.image}
+                            alt={member.name}
+                            className={`w-full h-full object-cover ${member.imagePosition || 'object-top'}`}
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div
+                            role="img"
+                            aria-label={member.name}
+                            className="w-full h-full flex items-center justify-center bg-[#0791AE]/10 text-[#0791AE] font-serif font-bold text-6xl sm:text-7xl"
+                          >
+                            {member.name
+                              .split(' ')
+                              .filter((w) => /^[A-Z]/.test(w) && !w.endsWith('.'))
+                              .slice(0, 2)
+                              .map((w) => w[0])
+                              .join('')}
+                          </div>
+                        )}
                       </div>
                     </div>
 

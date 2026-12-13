@@ -32,8 +32,7 @@ export const BOARD_MEMBERS: BoardMember[] = [
   {
     name: 'Quatrilya Mathis-Hall',
     role: 'Founder / President',
-    image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=1024,fit=crop/YZ9j5nj300t27Mgr/c3fa587f-f519-4fba-b9b5-0710dded364f.png-YNq210V21ZFXzBve.png',
+    image: '/images/board/quatrilya-mathis-hall.jpg',
     bio: [
       'Quatrilya Mathis-Hall is a dedicated human services professional, entrepreneur, and nonprofit leader with more than 21 years of caregiving experience. She is a Certified Nursing Assistant (CNA) and holds an Associate of Science Degree in Early Childhood Education from Seminole State College, along with specialized certification in special needs services.',
       'Prior to entrepreneurship, Quatrilya served as a Paraprofessional IV with Volusia County Schools, where she worked directly with youth with intellectual and developmental disabilities for over four years.',
@@ -43,8 +42,7 @@ export const BOARD_MEMBERS: BoardMember[] = [
   {
     name: 'Bernard Mathis Sr.',
     role: 'Vice President',
-    image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=1069,fit=crop/YZ9j5nj300t27Mgr/img_3005-mePJRewxpWI21p5b.jpg',
+    image: '/images/board/bernard-mathis-sr.jpg',
     bio: [
       'Bernard Mathis, a Lake Sumter State College alumnus, later studied accounting and small business management in Los Angeles, CA. A licensed real estate broker in Florida for over 20 years, he owns Bernard Mathis Real Estate Services in Leesburg, serving the central Florida area with a passion for helping families achieve home-ownership.',
       'As President and co-owner of Anna Mathis Property Preservation, LLC (AMPP), he has partnered with the City of Leesburg and the CDC of East Leesburg to restore residential and commercial properties, including historic Mike & Pine Streets.',
@@ -54,8 +52,7 @@ export const BOARD_MEMBERS: BoardMember[] = [
   {
     name: 'Kathy Newkirk-Pierre Paul',
     role: 'Treasurer',
-    image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=1214,fit=crop/YZ9j5nj300t27Mgr/img_2962-m7Vb6lK2pgHx7jO7.jpg',
+    image: '/images/board/kathy-newkirk-pierre-paul.jpg',
     bio: [
       "Kathy Newkirk-Pierre Paul has a bachelor's degree in Sociology. Her 22 years of experience working with youth with exceptionalities and developmental differences includes Head Start / Early Head Start, behavioral therapy, and her role as a Varying Exceptionality educator.",
       "Kathy's background knowledge with problem solving, innovative ideas, and teamwork skills made her the perfect choice to wholeheartedly accept the duties of Director of the Children's Department, Member of the Board of Directors and the Financial Assistant at her church, Equipping Center International Church.",
@@ -65,9 +62,7 @@ export const BOARD_MEMBERS: BoardMember[] = [
   {
     name: 'Vanessa Little',
     role: 'Secretary',
-    image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=800/YZ9j5nj300t27Mgr/screenshot-2026-03-12-at-5.07.00a-pm-RXKHPQ1JxLOFYGqC.png',
-    imagePosition: 'object-top',
+    image: '/images/board/vanessa-little.jpg',
     bio: [
       'As the Secretary of TOLA Solutions Inc, Vanessa Little brings a unique blend of human services knowledge, professional expertise, and a deep passion for making positive impacts on youth and communities with various exceptionalities.',
       'With a Bachelor’s degree in Psychology from Florida A & M University, Florida Department of Education ESE K-12 educator certification, a background as a behavior therapist, and experience as a life coach, Vanessa Little is dedicated to fostering growth, understanding, and support within the organization.',
@@ -77,8 +72,6 @@ export const BOARD_MEMBERS: BoardMember[] = [
   {
     name: 'Ira P. Hall Jr.',
     role: 'Board Member',
-    image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=874,fit=crop/YZ9j5nj300t27Mgr/70a13faa-2425-40e7-bbe9-73897aa6ba59.png-YleQ8JGyZbilwz0v.jpg',
     bio: [
       'Ira P Hall Jr is a skilled auto detail manager with over 30 years’ experience managing and training people to perform and complete their jobs at the highest level of craftsmanship.',
       'He possesses a strong understanding of operations, scheduling, resource management, and team motivation.',
