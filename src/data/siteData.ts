@@ -34,7 +34,7 @@ export const BOARD_MEMBERS: BoardMember[] = [
   {
     name: 'Quatrilya Mathis-Hall',
     role: 'Founder / President',
-    image: '/images/board/quatrilya-mathis-hall.jpg',
+    image: '/images/board/quatrilya-mathis-hall.jpg?v=2',
     bio: [
       'Quatrilya Mathis-Hall is a dedicated human services professional, entrepreneur, and nonprofit leader with more than 21 years of caregiving experience. She is a Certified Nursing Assistant (CNA) and holds an Associate of Science Degree in Early Childhood Education from Seminole State College, along with specialized certification in special needs services.',
       'Prior to entrepreneurship, Quatrilya served as a Paraprofessional IV with Volusia County Schools, where she worked directly with youth with intellectual and developmental disabilities for over four years.',
