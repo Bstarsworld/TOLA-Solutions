@@ -26,7 +26,7 @@ export const SITE_INFO = {
     'https://www.zeffy.com/embed/donation-form/tola-solutions-community-impact-fund',
   notificationEmail: 'info@tolasolutions.org',
   // Google Analytics 4 measurement ID ("G-..."). Leave empty to load no tracking at all.
-  googleAnalyticsId: '',
+  googleAnalyticsId: 'G-4SV2Y4GRQ0',
   googleFormEmbedUrl: '', // Optional Google Form URL (e.g. https://docs.google.com/forms/d/e/.../viewform?embedded=true)
 };
 
