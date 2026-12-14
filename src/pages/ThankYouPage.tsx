@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { PageRoute, ModalType } from '../types';
 import { SITE_INFO } from '../data/siteData';
+import { trackConversion } from '../analytics';
 import {
   CheckCircle2,
   Heart,
@@ -33,19 +34,8 @@ export function ThankYouPage({ onNavigate, onOpenModal }: ThankYouPageProps) {
     const generatedId = `TOLA-${Date.now().toString().slice(-6)}`;
     setSubmissionId(generatedId);
 
-    // Active Google Ad Grants & Google Tag Manager conversion event firing
-    if (typeof window !== 'undefined') {
-      const gtmWindow = window as unknown as { dataLayer?: Array<Record<string, unknown>> };
-      gtmWindow.dataLayer = gtmWindow.dataLayer || [];
-      gtmWindow.dataLayer.push({
-        event: 'conversion_complete',
-        conversion_type: typeParam,
-        conversion_id: generatedId,
-        nonprofit_ein: SITE_INFO.ein,
-        organization: SITE_INFO.name,
-        timestamp: new Date().toISOString(),
-      });
-    }
+    // Count a conversion only when a form sent the visitor here (?type=...), not on a direct visit
+    if (urlParams.get('type')) trackConversion(typeParam);
 
     // Scroll to top
     window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -32,6 +32,10 @@ export const PAGE_META: Record<PageRoute, { title: string; description: string }
     title: 'Blog | News & Stories from TOLA Solutions',
     description: 'News, stories and updates from TOLA Solutions, Inc. and the youth and families we serve in Central Florida.',
   },
+  privacy: {
+    title: 'Privacy Policy | TOLA Solutions',
+    description: 'How TOLA Solutions, Inc. collects, uses and protects information from website visitors, families, volunteers and donors.',
+  },
   'thank-you': {
     title: 'Thank You | TOLA Solutions',
     description: 'Thank you for reaching out to TOLA Solutions, Inc.',

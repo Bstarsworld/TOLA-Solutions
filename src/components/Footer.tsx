@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { PageRoute, ModalType } from '../types';
 import { pathOf } from '../routes';
 import { SITE_INFO } from '../data/siteData';
+import { trackEvent } from '../analytics';
 import { Mail, Phone, MapPin, CheckCircle2, Heart, RefreshCw } from 'lucide-react';
 import {
   sendFormSubmissionNotification,
@@ -73,6 +74,7 @@ export function Footer({ onNavigate, onOpenModal }: FooterProps) {
         localStorage.setItem('tola_form_submissions', JSON.stringify(existing.slice(0, 50)));
       } catch {}
 
+      trackEvent('sign_up', { method: 'mailing_list' });
       setSubmitted(true);
     } catch (err: any) {
       setError(err?.message || `Could not submit automatically. Please email ${TARGET_NOTIFICATION_EMAIL}.`);
@@ -169,6 +171,9 @@ export function Footer({ onNavigate, onOpenModal }: FooterProps) {
                 <a href={pathOf('blogs')} onClick={(e) => { e.preventDefault(); handleLinkClick('blogs'); }} className="hover:underline">
                   Blog
                 </a>
+                <a href={pathOf('privacy')} onClick={(e) => { e.preventDefault(); handleLinkClick('privacy'); }} className="hover:underline">
+                  Privacy Policy
+                </a>
               </div>
             </div>
           </div>
@@ -248,7 +253,10 @@ export function Footer({ onNavigate, onOpenModal }: FooterProps) {
         {/* Footer Bottom copyright & Mandatory Non-Profit Verification Notice */}
         <div id="footer-compliance-notice" className="pt-8 text-center text-sm text-[#FAF8F4]/95 space-y-1.5 border-t border-[#FAF8F4]/15 mt-2">
           <p className="font-semibold">
-            © 2026 Tola Solutions, Inc. All rights reserved.
+            © 2026 Tola Solutions, Inc. All rights reserved. ·{' '}
+            <a href={pathOf('privacy')} onClick={(e) => { e.preventDefault(); handleLinkClick('privacy'); }} className="underline hover:no-underline">
+              Privacy Policy
+            </a>
           </p>
           <p>
             Tola Solutions, Inc. is a registered 501(c)(3) tax-exempt nonprofit organization empowering Central Florida youth.

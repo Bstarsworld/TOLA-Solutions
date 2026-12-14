@@ -38,7 +38,7 @@ export interface TestimonialItem {
   affiliation?: string;
 }
 
-export type PageRoute = 'home' | 'about' | 'programs' | 'get-involved' | 'contact' | 'donation' | 'blogs' | 'thank-you';
+export type PageRoute = 'home' | 'about' | 'programs' | 'get-involved' | 'contact' | 'donation' | 'blogs' | 'thank-you' | 'privacy';
 
 export type ModalType = 'volunteer' | 'partner' | 'contact' | 'donate' | 'google-form' | 'apply' | 'workspace';
 

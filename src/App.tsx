@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { PageRoute, ModalType } from './types';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -16,6 +16,8 @@ import { ContactPage } from './pages/ContactPage';
 import { DonationPage } from './pages/DonationPage';
 import { BlogPage } from './pages/BlogPage';
 import { ThankYouPage } from './pages/ThankYouPage';
+import { PrivacyPage } from './pages/PrivacyPage';
+import { initAnalytics, trackPageView, trackEvent } from './analytics';
 import { ArrowUp } from 'lucide-react';
 import { PAGE_META, pathOf, pageFromPath, SITE_URL } from './routes';
 
@@ -29,6 +31,7 @@ export default function App({ initialPage = 'home' }: { initialPage?: PageRoute 
     type: 'volunteer',
   });
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const lastTrackedPage = useRef<PageRoute | null>(null);
 
   // Routing: real paths (/about/). Old #/about links still work and are moved to the real path.
   useEffect(() => {
@@ -62,6 +65,11 @@ export default function App({ initialPage = 'home' }: { initialPage?: PageRoute 
     document.title = meta.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', SITE_URL + pathOf(currentPage));
+    initAnalytics();
+    if (lastTrackedPage.current !== currentPage) {
+      lastTrackedPage.current = currentPage;
+      trackPageView(pathOf(currentPage), meta.title);
+    }
   }, [currentPage]);
 
   // Track scroll position for back-to-top button
@@ -80,6 +88,7 @@ export default function App({ initialPage = 'home' }: { initialPage?: PageRoute 
   };
 
   const handleOpenModal = (type: ModalType) => {
+    if (type === 'donate') trackEvent('click_donate', { method: 'donate_popup' });
     setModalState({ isOpen: true, type });
   };
 
@@ -122,6 +131,9 @@ export default function App({ initialPage = 'home' }: { initialPage?: PageRoute 
         )}
         {currentPage === 'blogs' && (
           <BlogPage onNavigate={navigateTo} onOpenModal={handleOpenModal} />
+        )}
+        {currentPage === 'privacy' && (
+          <PrivacyPage onNavigate={navigateTo} onOpenModal={handleOpenModal} />
         )}
         {currentPage === 'thank-you' && (
           <ThankYouPage onNavigate={navigateTo} onOpenModal={handleOpenModal} />
