@@ -191,7 +191,7 @@ export function ProgramsPage({ onNavigate, onOpenModal }: ProgramsPageProps) {
 
               <div className="lg:col-span-5 rounded-2xl overflow-hidden shadow-inner aspect-4/3">
                 <img
-                  src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=943,fit=crop/YZ9j5nj300t27Mgr/1b5d9c61f66dce30a0e0fa5f0e619020-uUATpRLaqT3F1FxG.jpg"
+                  src="/images/site/community-celebration.jpg"
                   alt="TOLA community impact celebration"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
@@ -230,7 +230,7 @@ export function ProgramsPage({ onNavigate, onOpenModal }: ProgramsPageProps) {
 
               <div className="lg:col-span-5 rounded-2xl overflow-hidden shadow-md aspect-4/3 border-2 border-white/20">
                 <img
-                  src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=487,fit=crop/YZ9j5nj300t27Mgr/022625_disability2-1536x922-AoPJM94pN7C2EenG.jpg"
+                  src="/images/site/inclusion-family.jpg"
                   alt="Future goals and inclusion"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"

@@ -67,7 +67,7 @@ export function DonationPage({ onNavigate, onOpenModal }: DonationPageProps) {
             {/* Image Column */}
             <div className="lg:col-span-5 rounded-3xl overflow-hidden shadow-lg border-4 border-white bg-stone-100 aspect-4/3 sm:aspect-square">
               <img
-                src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1440,h=1430,fit=crop/YZ9j5nj300t27Mgr/8819710515c248b166bf0e46cba82efe-0YSbZPfhwDTq6Ib8.jpg"
+                src="/images/site/donate-youth.jpg"
                 alt="Support TOLA Solutions youth cause"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
@@ -328,7 +328,7 @@ export function DonationPage({ onNavigate, onOpenModal }: DonationPageProps) {
 
               <div className="lg:col-span-5 rounded-2xl overflow-hidden shadow-inner aspect-4/5 bg-stone-100">
                 <img
-                  src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=879,fit=crop/YZ9j5nj300t27Mgr/92ffc4bf2e54cf6779f0c4afa4917e39-WMhkcphh1ggYu2IG.jpg"
+                  src="/images/site/school-supplies.jpg"
                   alt="Ways donations help TOLA Solutions"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"

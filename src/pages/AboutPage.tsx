@@ -88,7 +88,7 @@ export function AboutPage({ onNavigate, onOpenModal }: AboutPageProps) {
             <div className="lg:col-span-5 space-y-4">
               <div className="rounded-3xl overflow-hidden shadow-lg border border-stone-200">
                 <img
-                  src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1440,h=1173,fit=crop/YZ9j5nj300t27Mgr/7718076173425265420-AGBb8wrNrQfzWawo.jpeg"
+                  src="/images/site/inclusive-learning.jpg"
                   alt="Inclusive learning and support"
                   className="w-full h-80 sm:h-96 object-cover"
                   referrerPolicy="no-referrer"

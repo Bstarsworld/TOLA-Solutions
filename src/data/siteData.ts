@@ -17,9 +17,9 @@ export const SITE_INFO = {
   location: '1376 Polk Avenue, Deltona, FL 32738',
   serviceArea: 'Central Florida (Volusia, Lake, and Seminole Counties)',
   logoUrl:
-    'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,fit=crop/YZ9j5nj300t27Mgr/img_2928-YZ9jq1yO3MC45Xz8.png',
+    '/images/logo.png',
   faviconUrl:
-    'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=192,h=192,fit=crop,f=png/YZ9j5nj300t27Mgr/1000012791-YBgbnr4GO7t5ZPjR.png',
+    '/images/favicon.png',
   zeffyDonationUrl:
     'https://www.zeffy.com/en-US/donation-form/tola-solutions-community-impact-fund',
   zeffyEmbedUrl:
@@ -88,7 +88,7 @@ export const PROGRAMS: ProgramItem[] = [
     description:
       'Our youth development programs focus on building life skills, leadership, and confidence through mentorship, enriching activities, and community engagement. Participants are paired with positive mentors who guide them in building self-esteem, setting healthy goals, navigating social relationships, and preparing for lifelong responsibility.',
     image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=543,fit=crop/YZ9j5nj300t27Mgr/istockphoto-178419627-612x612-mp8JZR3xbZCqnrG4.jpg',
+      '/images/site/youth-mentorship.jpg',
     highlights: [
       'One-on-one and small group peer mentorship',
       'Life skills training and emotional resilience',
@@ -103,7 +103,7 @@ export const PROGRAMS: ProgramItem[] = [
     description:
       'TOLA Solutions is expanding its programs to include peer mentoring, homework assistance, life-skills training, and youth enrichment activities designed to support youth and families across Central Florida. These programs provide safe spaces for personal growth, study skills workshops, and positive encouragement, helping young people develop the confidence and practical tools they need to thrive.',
     image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=1058,fit=crop/YZ9j5nj300t27Mgr/screenshot-2025-08-12-at-3.29.54a-pm-AR03xo6q1PSkaoa9.png',
+      '/images/site/homework-help.jpg',
     highlights: [
       'Individualized peer mentoring & homework assistance',
       'Adaptive approaches supporting diverse developmental abilities',
@@ -118,7 +118,7 @@ export const PROGRAMS: ProgramItem[] = [
     description:
       'We create joyful, enriching opportunities for youth to connect, collaborate, and participate in positive community experiences. From inclusive social gatherings like our signature "Sneakers & Smiles" event to volunteer service projects, we foster deep community roots and meaningful friendships.',
     image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=922,fit=crop/YZ9j5nj300t27Mgr/807331319172908570-mnlJjVyvM1s9We2K.jpeg',
+      '/images/site/community-smiles.jpg',
     highlights: [
       'Inclusive community gatherings (e.g., Sneakers & Smiles)',
       'Social outings, peer friendship building, and teamwork activities',
@@ -246,7 +246,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       'TOLA Solutions co-hosts Sneakers & Smiles, bringing music, dancing, laughter, and connection to youth, families, friends, and caregivers in Central Florida.',
     image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,h=1153,fit=crop/YZ9j5nj300t27Mgr/022625_disability2-1536x922-AoPJM94pN7C2EenG.jpg',
+      '/images/site/sneakers-and-smiles.jpg',
     readTime: '4 min read',
     content: [
       'Inclusion is at the very heart of everything we do at TOLA Solutions. Our signature event, "Sneakers & Smiles," was created to celebrate individuals with special needs, their families, caregivers, and community allies.',
@@ -262,7 +262,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       'How pairing young individuals facing developmental or mental health challenges with caring mentors builds confidence, resilience, and lifelong skills.',
     image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=543,fit=crop/YZ9j5nj300t27Mgr/istockphoto-178419627-612x612-mp8JZR3xbZCqnrG4.jpg',
+      '/images/site/mentor-homework.jpg',
     readTime: '5 min read',
     content: [
       'Every young person deserves to have someone in their corner who believes in their strengths and listens to their hopes. For at-risk youth and individuals with exceptionalities, positive role models are often the catalyst for transformative breakthroughs.',
@@ -278,7 +278,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       'TOLA Solutions announces expanded peer mentoring, homework assistance, and life-skills workshops for youth and young adults in Volusia and Lake counties.',
     image:
-      'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=610,fit=crop/YZ9j5nj300t27Mgr/img_2849-dOqD5P5nG7SDQVk1.jpeg',
+      '/images/site/after-school.jpg',
     readTime: '3 min read',
     content: [
       'We are thrilled to announce new expansions to our community youth programming across Central Florida. Recognizing that traditional environments can sometimes be challenging for young people with diverse developmental needs, we are launching tailored one-on-one and small group peer mentoring workshops.',

@@ -272,7 +272,7 @@ export function HomePage({ onNavigate, onOpenModal }: HomePageProps) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
             <div className="group overflow-hidden rounded-2xl shadow-md border border-stone-200 bg-white">
               <img
-                src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1440,h=1173,fit=crop/YZ9j5nj300t27Mgr/7718076173425265420-AGBb8wrNrQfzWawo.jpeg"
+                src="/images/site/inclusive-learning.jpg"
                 alt="Youth learning and creative engagement"
                 className="w-full h-72 object-cover transition-transform duration-300 group-hover:scale-105"
                 referrerPolicy="no-referrer"
@@ -284,7 +284,7 @@ export function HomePage({ onNavigate, onOpenModal }: HomePageProps) {
 
             <div className="group overflow-hidden rounded-2xl shadow-md border border-stone-200 bg-white">
               <img
-                src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=922,fit=crop/YZ9j5nj300t27Mgr/807331319172908570-mnlJjVyvM1s9We2K.jpeg"
+                src="/images/site/community-smiles.jpg"
                 alt="Community connection and smiles"
                 className="w-full h-72 object-cover transition-transform duration-300 group-hover:scale-105"
                 referrerPolicy="no-referrer"
@@ -296,7 +296,7 @@ export function HomePage({ onNavigate, onOpenModal }: HomePageProps) {
 
             <div className="group overflow-hidden rounded-2xl shadow-md border border-stone-200 bg-white">
               <img
-                src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,h=1153,fit=crop/YZ9j5nj300t27Mgr/022625_disability2-1536x922-AoPJM94pN7C2EenG.jpg"
+                src="/images/site/special-needs-youth.jpg"
                 alt="Empowering special needs youth"
                 className="w-full h-72 object-cover transition-transform duration-300 group-hover:scale-105"
                 referrerPolicy="no-referrer"
@@ -346,7 +346,7 @@ export function HomePage({ onNavigate, onOpenModal }: HomePageProps) {
               <div className="space-y-6">
                 <div className="rounded-2xl overflow-hidden shadow-inner h-64 sm:h-72">
                   <img
-                    src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=543,fit=crop/YZ9j5nj300t27Mgr/istockphoto-178419627-612x612-mp8JZR3xbZCqnrG4.jpg"
+                    src="/images/site/youth-mentorship.jpg"
                     alt="Youth development mentorship"
                     className="w-full h-full object-cover"
                     referrerPolicy="no-referrer"
@@ -381,7 +381,7 @@ export function HomePage({ onNavigate, onOpenModal }: HomePageProps) {
               <div className="space-y-6">
                 <div className="rounded-2xl overflow-hidden shadow-inner h-64 sm:h-72">
                   <img
-                    src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=1058,fit=crop/YZ9j5nj300t27Mgr/screenshot-2025-08-12-at-3.29.54a-pm-AR03xo6q1PSkaoa9.png"
+                    src="/images/site/homework-help.jpg"
                     alt="Youth smart skills building and peer mentoring"
                     className="w-full h-full object-cover"
                     referrerPolicy="no-referrer"
@@ -724,7 +724,7 @@ export function HomePage({ onNavigate, onOpenModal }: HomePageProps) {
             <div className="lg:col-span-5 space-y-6">
               <div className="rounded-3xl overflow-hidden shadow-xl border-4 border-[#FAF8F4]/30">
                 <img
-                  src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=610,fit=crop/YZ9j5nj300t27Mgr/img_2849-dOqD5P5nG7SDQVk1.jpeg"
+                  src="/images/site/volunteer-team.jpg"
                   alt="TOLA Solutions team and community"
                   className="w-full h-80 object-cover"
                   referrerPolicy="no-referrer"

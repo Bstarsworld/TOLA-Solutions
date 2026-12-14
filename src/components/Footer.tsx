@@ -129,12 +129,12 @@ export function Footer({ onNavigate, onOpenModal }: FooterProps) {
                 <Phone className="w-5 h-5 mt-0.5 shrink-0 text-[#FAF8F4]" />
                 <div className="space-y-0.5">
                   <div>
-                    <a href={`tel:${SITE_INFO.phonePrimary}`} className="hover:underline">
+                    <a href={`tel:${SITE_INFO.phonePrimary.replace(/[^\d]/g, "")}`} className="hover:underline">
                       {SITE_INFO.phonePrimary}
                     </a>
                   </div>
                   <div>
-                    <a href={`tel:${SITE_INFO.phoneSecondary}`} className="hover:underline text-sm opacity-90">
+                    <a href={`tel:${SITE_INFO.phoneSecondary.replace(/[^\d]/g, "")}`} className="hover:underline text-sm opacity-90">
                       {SITE_INFO.phoneSecondary}
                     </a>
                   </div>

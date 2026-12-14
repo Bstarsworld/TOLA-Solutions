@@ -34,7 +34,7 @@ export function GetInvolvedPage({ onNavigate, onOpenModal }: GetInvolvedPageProp
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-6 rounded-2xl overflow-hidden aspect-4/3 shadow-md bg-stone-100">
                 <img
-                  src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=489,fit=crop/YZ9j5nj300t27Mgr/f0b17d41a9a84c22c2cf19fe3f0f9718-agauSxwIOxBEAnwU.jpg"
+                  src="/images/site/volunteer-helping.jpg"
                   alt="Volunteering with special needs youth"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
@@ -96,7 +96,7 @@ export function GetInvolvedPage({ onNavigate, onOpenModal }: GetInvolvedPageProp
 
               <div className="lg:col-span-6 rounded-2xl overflow-hidden aspect-4/3 shadow-md bg-stone-100 lg:order-2 order-1">
                 <img
-                  src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=543,fit=crop/YZ9j5nj300t27Mgr/istockphoto-178419627-612x612-mp8JZR3xbZCqnrG4.jpg"
+                  src="/images/site/partnership.jpg"
                   alt="Community collaboration and partnership"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"

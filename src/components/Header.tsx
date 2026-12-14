@@ -55,7 +55,7 @@ export function Header({ currentPage, onNavigate, onOpenModal }: HeaderProps) {
           </div>
           <div className="flex items-center gap-4 text-[13px]">
             <a
-              href={`tel:${SITE_INFO.phonePrimary}`}
+              href={`tel:${SITE_INFO.phonePrimary.replace(/[^\d]/g, "")}`}
               className="flex items-center gap-1.5 hover:text-[#FAF8F4]/80 transition-colors"
             >
               <Phone className="w-3.5 h-3.5" />

@@ -146,12 +146,12 @@ export function ContactPage({ onNavigate, onOpenModal }: ContactPageProps) {
                         Phone
                       </h4>
                       <p className="text-lg font-bold text-stone-900">
-                        <a href={`tel:${SITE_INFO.phoneSecondary}`} className="hover:text-[#0791AE]">
+                        <a href={`tel:${SITE_INFO.phoneSecondary.replace(/[^\d]/g, "")}`} className="hover:text-[#0791AE]">
                           {SITE_INFO.phoneSecondary}
                         </a>
                       </p>
                       <p className="text-sm font-medium text-stone-600">
-                        Alt: <a href={`tel:${SITE_INFO.phonePrimary}`} className="hover:text-[#0791AE]">{SITE_INFO.phonePrimary}</a>
+                        Alt: <a href={`tel:${SITE_INFO.phonePrimary.replace(/[^\d]/g, "")}`} className="hover:text-[#0791AE]">{SITE_INFO.phonePrimary}</a>
                       </p>
                     </div>
                   </div>
